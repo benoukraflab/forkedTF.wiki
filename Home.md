@@ -1,31 +1,11 @@
----
-title: "Representing Transcription Factor Dimer Binding Sites Using Forked-Position
-  Weight Matrices and Forked-Sequence Logos"
-author:
-- "Roberto Tirado-Magallanes^[Cancer Science Institute of Singapore, National University
-  of Singapore, Singapore]"
-- "Aida Ghayour-Khiavi^[Division of BioMedical Sciences, Faculty of Medicine, Memorial
-  University of Newfoundland, St. John’s, NL, Canada]"
-- Matthew J. Dyer^[Division of BioMedical Sciences, Faculty of Medicine, Memorial
-  University of Newfoundland, St. John’s, NL, Canada]
-- Quy Xiao Xuan Lin^[Cancer Science Institute of Singapore, National University of
-  Singapore, Singapore]
-- Hamid Usefi^[Departement of Mathematics and Statistics, Faculty of Science, Memorial
-  University of Newfoundland, St. John’s, NL, Canada]
-- Sudhakar Jha^[Cancer Science Institute of Singapore, National University of Singapore,
-  Singapore]
-- "Morgane Thomas-Chollier^[Institut de Biologie de l’Ecole Normale Supérieure, Paris,
-  France]"
-- Denis Thieffry^[Institut de Biologie de l’Ecole Normale Supérieure, Paris, France
-  | Cancer Science Institute of Singapore, National University of Singapore, Singapore]
-- Touati Benoukraf^[Division of BioMedical Sciences, Faculty of Medicine, Memorial
-  University of Newfoundland, St. John’s, NL, Canada | Cancer Science Institute of
-  Singapore, National University of Singapore, Singapore, tbenoukraf@mun.ca]
-output:
-  html_document: default
-  word_document: default
-  pdf_document: default
----
+## Representing Transcription Factor Dimer Binding Sites Using Forked-Position Weight Matrices and Forked-Sequence Logos
+
+Roberto Tirado-Magallanes<sup>1</sup>, Aida Ghayour-Khiavi<sup>2,4</sup>, Santana-Garcia W<sup>3</sup>, Matthew J. Dyer<sup>2</sup>, Quy Xiao Xuan Lin<sup>1</sup>, Hamid Usefi<sup>4</sup>, Sudhakar Jha<sup>1</sup>, Morgane Thomas-Chollier<sup>3</sup>, Denis Thieffry<sup>1,3</sup>, Touati Benoukraf<sup>1,2</sup>
+
+<sup>1</sup> Cancer Science Institute of Singapore, National University of Singapore, Singapore
+<sup>2</sup> Division of BioMedical Sciences, Faculty of Medicine, Memorial University of Newfoundland, St. John’s, NL, Canada
+<sup>3</sup> Departement of Mathematics and Statistics, Faculty of Science, Memorial University of Newfoundland, St. John’s, NL, Canada
+<sup>4</sup> Institut de Biologie de l’Ecole Normale Supérieure, Paris, France
 
 
 **Current version:** 1.2.0 \| **Last Update:** June 7th, 2023
@@ -185,6 +165,3 @@ In a standard Transfac matrix, the sum of all the elements in a row is the same 
 * __Count matrix__: Raw counts from the intersection of peaks. The sum of elements in a row can differ across rows
 * __Probability matrix__: The counts in a row are divided by the sum of the elements in that row. The sum of elements in a row is always = 1
 * __Scaled Count matrix__: Counts are scaled to the highest value from the sum of elements across all rows. The sum of elements in a row is always the same.
-
-
-### Affiliations & Contact
