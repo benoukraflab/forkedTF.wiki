@@ -165,3 +165,54 @@ In a standard Transfac matrix, the sum of all the elements in a row is the same 
 * __Count matrix__: Raw counts from the intersection of peaks. The sum of elements in a row can differ across rows
 * __Probability matrix__: The counts in a row are divided by the sum of the elements in that row. The sum of elements in a row is always = 1
 * __Scaled Count matrix__: Counts are scaled to the highest value from the sum of elements across all rows. The sum of elements in a row is always the same.
+
+
+``` r
+# Count Matrix option [Default]
+FPWM_CEBPB_2partners <- createFPWM(mainTF = "CEBPB",
+                                             partners = c("ATF4","JUND"),
+                                                 cell = "K562", 
+                                         forkPosition = 5)
+                                    
+write.FPWM( FPWM = FPWM_CEBPB_2partners, 
+            format = "FPWMtransfac", 
+            fileName = "FPWM_CEBPB_2partners.FPWMtransfac")
+```
+
+``` r
+# Probability Matrix option
+FPWM_CEBPB_2partners_probability <- createFPWM(mainTF = "CEBPB",
+                                             partners = c("ATF4","JUND"),
+                                                 cell = "K562", 
+                                         forkPosition = 5,
+                                    probabilityMatrix = TRUE) # Probability option
+
+write.FPWM( FPWM = FPWM_CEBPB_2partners_probability, 
+            format = "FPWMtransfac", fileName = 
+              "FPWM_CEBPB_2partners_probability.FPWMtransfac")
+```
+
+``` r
+# Scaled Count Matrix option
+FPWM_CEBPB_2partners_scaledCounts <- createFPWM(mainTF = "CEBPB",
+                                              partners = c("ATF4","JUND"),
+                                                  cell = "K562", 
+                                          forkPosition = 5,
+                                  scaleFrequencyCounts = TRUE) # Scaled Count option
+
+write.FPWM( FPWM = FPWM_CEBPB_2partners_scaledCounts, 
+            format = "FPWMtransfac", 
+            fileName = "FPWM_CEBPB_2partners_scaledCounts.FPWMtransfac")
+```
+
+## Saving FPWMs as RDS
+
+Lastly, FPWM objects can be easily saved/read into an RDS using R built-in functions:
+
+``` r
+# To save in RDS:
+saveRDS(FPWM_CEBPB_K562,"FPWM_CEBPB_K562.rds")
+
+# To read RDS:
+FPWM_CEBPB_K562 <- readRDS("FPWM_CEBPB_K562.rds")
+```
