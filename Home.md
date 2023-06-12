@@ -47,7 +47,7 @@ library(forkedTF)
 miniCofactorReport( TF = "CEBPB", cell = "K562" )
 ```
 
-<center>![Mini co-factor report for CEBPB in K562 cells](../inst/MM1_HSA_K562_CEBPB_cofactor_minireport.png){width=50%}</center>
+<center>![Mini co-factor report for CEBPB in K562 cells](https://github.com/benoukraflab/forkedTF/tree/master/inst/MM1_HSA_K562_CEBPB_cofactor_minireport.png){width=50%}</center>
 
 You can explore various cell line-TF combinations using the `dataBrowser()` function in TFregulomeR. To retrieve all the available TFs for the "K562" cell line, you can execute the following command:
 
