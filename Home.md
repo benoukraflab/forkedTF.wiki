@@ -52,7 +52,7 @@ miniCofactorReport( TF = "CEBPB", cell = "K562" )
 
 You can explore various cell line-TF combinations using the `dataBrowser()` function in TFregulomeR. To retrieve all the available TFs for the "K562" cell line, you can execute the following command:
 
-```{r cell_of_interest, message = FALSE}
+``` r
 library(TFregulomeR)
 all_record <- dataBrowser() # Extract all the entries in the TFregulomeR compendium
 cell_tf <- cbind(all_record$cell_tissue_name, all_record$TF) # keep the relevant information in a data frame
