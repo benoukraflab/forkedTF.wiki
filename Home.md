@@ -160,7 +160,6 @@ write.FPWM( FPWM = FPWM_CEBPB_2partners, format = "transfac", fileName = "FPWM_C
 ```
 
 This is what the output looks like in Transfac format:
-<center>![FPWM in Transfac format](inst/FPWM-Transfac-format.png)</center>
 <img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/FPWM-Transfac-format.png">
 
 
