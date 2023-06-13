@@ -1,3 +1,4 @@
+## Representing Transcription Factor Dimer Binding Sites Using Forked Position Weight Matrices and Forked Sequence Logos
 Roberto Tirado-Magallanes<sup>1</sup>, Aida Ghayour-Khiavi<sup>2,3</sup>, Santana-Garcia W<sup>4</sup>, Matthew J. Dyer<sup>2</sup>, Quy Xiao Xuan Lin<sup>1</sup>, Hamid Usefi<sup>4</sup>, Sudhakar Jha<sup>1</sup>, Morgane Thomas-Chollier<sup>4</sup>, Denis Thieffry<sup>1,4</sup>, Touati Benoukraf<sup>1,2</sup>
 
 <sup>1</sup> Cancer Science Institute of Singapore, National University of Singapore, Singapore
