@@ -8,7 +8,7 @@ Roberto Tirado-Magallanes<sup>1</sup>, Aida Ghayour-Khiavi<sup>2,3</sup>, Santan
 <sup>4</sup> Institut de Biologie de l’Ecole Normale Supérieure, Paris, France
 
 
-**Current version:** 1.2.0 \| **Last Update:** June 13th, 2023
+**Current version:** 1.2.0 \| **Last Update:** June 13<sup>th</sup>, 2023
 
 ### Abstract
 
