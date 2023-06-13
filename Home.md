@@ -46,8 +46,9 @@ To investigate the potential binding partners of a specific TF in a particular c
 library(forkedTF)
 miniCofactorReport( TF = "CEBPB", cell = "K562" )
 ```
-[[https://github.com/benoukraflab/forkedTF/tree/master/inst/MM1_HSA_K562_CEBPB_cofactor_minireport.png|ALT TEXT]]
-<center>![Mini co-factor report for CEBPB in K562 cells](https://github.com/benoukraflab/forkedTF/tree/master/inst/MM1_HSA_K562_CEBPB_cofactor_minireport.png){width=50%}</center>
+
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/MM1_HSA_K562_CEBPB_cofactor_minireport.png" width=50% height=50%>
+
 
 You can explore various cell line-TF combinations using the `dataBrowser()` function in TFregulomeR. To retrieve all the available TFs for the "K562" cell line, you can execute the following command:
 
@@ -60,7 +61,7 @@ cell_of_interest <- "K562" # cell line of interest
 cell_tf[grep(cell_of_interest,cell_tf),2]
 ```
 
-## Creation of a FPWM
+## Creation of an FPWM
 
 To generate a Forked Positioning Weight Matrix (FPWM), we create multiple PWMs, each representing a group of peaks from the main TF that overlap with the binding partners of interest. We have developed a function called `createFPWM()` that requires the main TF of interest (mainTF), a list or vector of binding partners (`partners`), the cell line (`cell`), and the position of the binding site to be forked (`forkPosition`) as input. An application scenario could involve identifying the most frequent co-binding partners of a TF in a specific cell line using `miniCofactorReport()`, followed by creating an FPWM object based on the co-factor report. Here, we demonstrate the creation of an FPWM object based on the top binding partners observed in the aforementioned co-factor report.
 
@@ -103,8 +104,7 @@ The FPWM can be visualized using the `plotFPWM` function, which generates a PDF 
 ``` r
 plotFPWM( FPWM_CEBPB_K562, pdfName = "FPWM_CEBPB_K562.pdf" )
 ```
-
-<center>![CEBPB F-Logo](inst/FPWM_CEBPB_K562.png){width=50%}</center>
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/FPWM_CEBPB_K562.png" width=50% height=50%>
 
 ## Reverse complement FPWM when the core motif is on the second half of the motif positions.
 
@@ -114,7 +114,8 @@ It is possible for the core motif to appear in the second half of the motif, whi
 miniCofactorReport( TF = "JUND", cell = "HepG2" )
 ```
 
-<center>![Mini co-factor report for JUND in HepG2 cells](inst/MM1_HSA_HepG2_JUND_cofactor_minireport.png){width=50%}</center>
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/MM1_HSA_HepG2_JUND_cofactor_minireport.PNG" width=50% height=50%>
+
 
 In such situations, when the core motif appears in the second half of the motif positions while the partners' motif is at the beginning, the FPWM should be created with the `flipMatrix = TRUE` parameter to reverse-complement the individual PWMs. Additionally, the `forkPosition` parameter should be set to the position immediately before the core main TF motif, which, in this case, is position 6.
 
@@ -132,7 +133,8 @@ The resulting FPWM can be generated with `plotFPWM`.
 plotFPWM(flipped_fpwm, pdfName="flipped_fpwm.pdf")
 ```
 
-<center>![JUND F-Logo](inst/flipped_fpwm.png){width=50%}</center>
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/flipped_fpwm.png" width=50% height=50%>
+
 
 ## Writing FPWMs into a FPWM-Transfac format and standard Transfac format.
 
@@ -148,7 +150,8 @@ write.FPWM( FPWM = FPWM_CEBPB_2partners, format = "FPWMtransfac", fileName = "FP
 ```
 
 Here is an example of how the output in FPWMtransfac format appears:
-<center>![FPWMtransfac format](inst/FPWMtransfac-format.png)</center>
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/FPWMtransfac-format.png">
+
 
 There are numerous sequence analysis tools that utilize the Transfac format as input. Therefore, we have included the option to write FPWM in the standard Transfac format, where each combination of mainTF + partner is presented as an independent matrix along with all the other information contained in an FPWM.
 
@@ -158,6 +161,8 @@ write.FPWM( FPWM = FPWM_CEBPB_2partners, format = "transfac", fileName = "FPWM_C
 
 This is what the output looks like in Transfac format:
 <center>![FPWM in Transfac format](inst/FPWM-Transfac-format.png)</center>
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/FPWM-Transfac-format.png">
+
 
 ## Creating FPWMs with three different matrix value options.
 In a standard Transfac matrix, the sum of all the elements in a row is the same for every row. This is because all the positions in the matrix are derived from the same number of peaks/binding regions. However, in FPWMs, certain parts of the matrix are constructed using varying numbers of peaks/binding regions, depending on the overlap between the main TF and its partners. We have provided three different options for outputting the matrix values:
