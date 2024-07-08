@@ -1,9 +1,9 @@
 ## Representing Transcription Factor Dimer Binding Sites Using Forked-Position Weight Matrices and Forked-Sequence Logos
 Matthew Dyer<sup>1,†</sup>, Roberto Tirado-Magallanes<sup>2,†</sup>, Aida Ghayour-Khiavi<sup>1,3,†</sup>, Quy Xiao Xuan Lin<sup>2</sup>, Walter Santana<sup>4</sup>, Hamid Usefi<sup>3</sup>, Morgane Thomas-Chollier<sup>4</sup>, Sudhakar Jha<sup>2,5</sup>, Denis Thieffry<sup>1,4,6</sup> and Touati Benoukraf<sup>1,2</sup>
 
-<sup>1</sup> Division of BioMedical Sciences, Faculty of Medicine, Memorial University of Newfoundland, St. John’s, NL, Canada.
+<sup>1</sup> Division of BioMedical Sciences, Faculty of Medicine, Memorial University of Newfoundland, St. John's, NL, Canada.
 <sup>2</sup> Cancer Science Institute of Singapore, National University of Singapore, Singapore, Singapore.
-<sup>3</sup> Department of Mathematics and Statistics, Faculty of Science, Memorial University of Newfoundland, St. John’s, NL, Canada.
+<sup>3</sup> Department of Mathematics and Statistics, Faculty of Science, Memorial University of Newfoundland, St. John's, NL, Canada.
 <sup>4</sup> Computational Systems Biology team, Institut de Biologie de l’ENS (IBENS), Département de biologie, École normale supérieure, CNRS, INSERM, Université PSL, Paris, France.
 <sup>5</sup> Oklahoma State University, Physiological Sciences, Stillwater, Oklahoma, United States.
 <sup>6</sup> U900 Institut Curie, INSERM, Mines, Université PSL, Paris, France.
@@ -71,7 +71,7 @@ cell_tf[grep(cell_of_interest,cell_tf), 2]
 
 ## Creation of an FPWM
 
-To generate a Forked Positioning Weight Matrix (FPWM), we create multiple PWMs, each representing a group of peaks from the main TF that overlap with the binding partners of interest. We have developed a function called `createFPWM()` that requires the main TF of interest (mainTF), a list or vector of binding partners (`partners`), the cell line (`cell`), and the position of the binding site to be forked (`forkPosition`) as input. An application scenario could involve identifying the most frequent co-binding partners of a TF in a specific cell line using `miniCofactorReport()`, followed by creating an FPWM object based on the co-factor report. Here, we demonstrate the creation of an FPWM object based on the top binding partners observed in the aforementioned co-factor report.
+To generate a Forked Positioning Weight Matrix (FPWM), we create multiple PWMs, each representing a group of peaks from the main TF that overlap with the binding partners of interest. We have developed a function called `createFPWM()` that requires the main TF of interest (mainTF), a list or vector of binding partners (`partners`), the cell line (`cell`), and the position of the binding site to be forked (`forkPosition`) as input. An application scenario could involve identifying the most frequent co-binding partners of a TF in a specific cell line using `miniCofactorReport()`, followed by creating an FPWM object based on the co-factor report. Here, we demonstrate the creation of an FPWM object based on the top binding partners observed in the co-factor report mentioned above.
 
 `createFPWM` can take the IDs in the TFregulomeR compendium as inputs.
 
@@ -82,7 +82,7 @@ FPWM_CEBPB_K562 <- createFPWM(mainTF = "CEBPB",
                         forkPosition = 5)
 ```
 
-Alternatively, we can create the same FPWM by providing the IDs from the TFregulomeR compendium as input. In this mode, you can use `mainTF_MMID` to specify the ID of the main TF and `partners_MMID` to provide a list or vector of IDs for the binding partners. It is not necessary to specify the cell line separately since that information is already incorporated within the IDs themselves.
+Alternatively, we can create the same FPWM by providing the IDs from the TFregulomeR compendium as input. In this mode, you can use `mainTF_MMID` to specify the ID of the main TF and `partners_MMID` to provide a list or vector of IDs for the binding partners. Specifying the cell line separately is unnecessary since that information is already incorporated within the IDs themselves.
 
 ``` r
 FPWM_CEBPB_K562_bis <- createFPWM(mainTF_MMID = "MM1_HSA_K562_CEBPB",
@@ -107,7 +107,7 @@ FPWM_different_celllines <- createFPWM(mainTF_MMID = "MM1_HSA_K562_CEBPB",
 
 ## Visualizing FPWM: Forked-Logo
 
-The FPWM can be visualized using the `plotFPWM` function, which generates a PDF file containing a forked-logo representation. In this logo, the initial bases before the fork correspond to the main TF of interest. The main TF motif is connected to the fork, and the continuation of the logo depends on the specific binding partner. The logos also indicate the methylation levels for each nucleotide within the binding site. Additionally, the percentage displayed on top of each forked arrow represents the degree of overlap between the TF of interest and each binding partner. You can specify the output filename with `pdfName` and customize the width and height of the PDF using appropriate parameters.
+The FPWM can be visualized using the `plotFPWM` function, which generates a PDF file containing a forked-logo representation. The initial bases before the fork correspond to the main TF of interest in this logo. The main TF motif is connected to the fork, and the logo's continuation depends on the binding partner. The logos also indicate the methylation levels for each nucleotide within the binding site. Additionally, the percentage displayed on top of each forked arrow represents the degree of overlap between the TF of interest and each binding partner. You can specify the output filename with `pdfName` and customize the width and height of the PDF using appropriate parameters.
 
 ``` r
 plotFPWM( FPWM_CEBPB_K562, pdfName = "FPWM_CEBPB_K562.pdf" )
@@ -116,7 +116,7 @@ plotFPWM( FPWM_CEBPB_K562, pdfName = "FPWM_CEBPB_K562.pdf" )
 
 ## Reverse complement FPWM when the core motif is on the second half of the motif positions.
 
-It is possible for the core motif to appear in the second half of the motif, while the motif of the binding partners is located at the beginning. This scenario is observed in the case of the cofactors of JUND in HepG2, as demonstrated in the following miniCofactorReport:
+The core motif can appear in the second half of the motif, while the motif of the binding partners is located at the beginning. This scenario is observed in the case of the co-factors of JUND in HepG2, as demonstrated in the following miniCofactorReport:
 
 ``` r
 miniCofactorReport( TF = "JUND", cell = "HepG2" )
@@ -125,14 +125,14 @@ miniCofactorReport( TF = "JUND", cell = "HepG2" )
 <img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/MM1_HSA_HepG2_JUND_cofactor_minireport.PNG" width=50% height=50%>
 
 
-In such situations, when the core motif appears in the second half of the motif positions while the partners' motif is at the beginning, the FPWM should be created with the `flipMatrix = TRUE` parameter to reverse-complement the individual PWMs. Additionally, the `forkPosition` parameter should be set to the position immediately before the core main TF motif, which, in this case, is position 6.
+When the core motif appears in the second half of the motif positions while the partners' motif is at the beginning, the FPWM should be created with the `flipMatrix = TRUE` parameter to reverse-complement the individual PWMs. Additionally, the `forkPosition` parameter should be set to the position immediately before the core main TF motif, which, in this case, is position 6.
 
 ``` r
 flipped_fpwm <- createFPWM(mainTF ="JUND",
-                        partners = c("JUN","FOS", "ATF1", "FOSL2", "CREM", "ATF2","ATF7","CREB1","GMEB2"),
-                        cell = "HepG2", 
-                        forkPosition = 6,
-                        flipMatrix = TRUE)
+                         partners = c("JUN", "FOS", "ATF1", "FOSL2", "CREM", "ATF2", "ATF7", "CREB1", "GMEB2"),
+                             cell = "HepG2", 
+                     forkPosition = 6,
+                       flipMatrix = TRUE)
 ```
 
 The resulting FPWM can be generated with `plotFPWM`.
@@ -144,9 +144,9 @@ plotFPWM(flipped_fpwm, pdfName="flipped_fpwm.pdf")
 <img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/flipped_fpwm.png" width=50% height=50%>
 
 
-## Writing FPWMs into a FPWM-Transfac format and standard Transfac format.
+## Writing FPWMs into an FPWM-Transfac format and standard Transfac format.
 
-One of the most standard manners to represent a TF binding motif is through the Transfac format. Therefore, we propose a modified version of this format called FPWMtransfac. In this format, the main TF ID is stored as the "parentLogo," while the partners are referred to as "leafLogos." Information regarding overlap percentage, the number of motifs found in the overlapped peaks, and the total number of overlapped peaks are contained in the "overlappingScore," "numberOfMotifs," and "numberOfOverlappingPeaks" fields, respectively. Each comma-separated value in those fields corresponds to the TF in that position in leafLogos. For example, the first value in `overlappingScore` corresponds to the first TF in leafLogos, the second value corresponds to the second TF, and so forth. The same applies to the nucleotide frequency matrix. Positions 1 to the forkPosition represent the main TF shown in the parentLogo field, while the subsequent values after the forkPosition correspond to the binding partners in the order shown in the leafLogos field.
+One of the most standard manners to represent a TF binding motif is through the Transfac format. Therefore, we propose a modified version of this format called FPWMtransfac. In this format, the main TF ID is stored as the "parentLogo," while the partners are called "leafLogos." Information regarding overlap percentage, the number of motifs found in the overlapped peaks, and the total number of overlapped peaks are contained in the "overlappingScore," "numberOfMotifs," and "numberOfOverlappingPeaks" fields, respectively. Each comma-separated value in those fields corresponds to the TF in that position in leafLogos. For example, the first value in `overlappingScore` corresponds to the first TF in leafLogos, the second value corresponds to the second TF, and so forth. The same applies to the nucleotide frequency matrix. Positions 1 to the forkPosition represent the main TF shown in the parentLogo field, while the subsequent values after the forkPosition correspond to the binding partners in the order shown in the leafLogos field.
 
 ``` r
 FPWM_CEBPB_2partners <- createFPWM(mainTF = "CEBPB",
@@ -154,7 +154,7 @@ FPWM_CEBPB_2partners <- createFPWM(mainTF = "CEBPB",
                                      cell = "K562", 
                              forkPosition = 5)
 
-write.FPWM( FPWM = FPWM_CEBPB_2partners, format = "FPWMtransfac", fileName = "FPWM_CEBPB_2partners.FPWMtransfac")
+write.FPWM( FPWM = FPWM_CEBPB_2partners, format = "FPWMtransfac", fileName = "FPWM_CEBPB_2partners.FPWMtf")
 ```
 
 Here is an example of how the output in FPWMtransfac format appears:
@@ -164,7 +164,7 @@ Here is an example of how the output in FPWMtransfac format appears:
 There are numerous sequence analysis tools that utilize the Transfac format as input. Therefore, we have included the option to write FPWM in the standard Transfac format, where each combination of mainTF + partner is presented as an independent matrix along with all the other information contained in an FPWM.
 
 ``` r
-write.FPWM( FPWM = FPWM_CEBPB_2partners, format = "transfac", fileName = "FPWM_CEBPB_2partners.transfac")
+write.FPWM( FPWM = FPWM_CEBPB_2partners, format = "transfac", fileName = "FPWM_CEBPB_2partners.tf")
 ```
 
 This is what the output looks like in Transfac format:
@@ -172,7 +172,7 @@ This is what the output looks like in Transfac format:
 
 
 ## Creating FPWMs with three different matrix value options.
-In a standard Transfac matrix, the sum of all the elements in a row is the same for every row. This is because all the positions in the matrix are derived from the same number of peaks/binding regions. However, in FPWMs, certain parts of the matrix are constructed using varying numbers of peaks/binding regions, depending on the overlap between the main TF and its partners. We have provided three different options for outputting the matrix values:
+In a standard Transfac matrix, the sum of all the elements in a row is the same for every row. This is because all the positions in the matrix are derived from the same number of peaks/binding regions. However, in FPWMs, certain matrix parts are constructed using varying numbers of peaks/binding regions, depending on the overlap between the main TF and its partners. We have provided three different options for outputting the matrix values:
 
 * __Count matrix__: Raw counts from the intersection of peaks. The sum of elements in a row can differ across rows
 * __Probability matrix__: The counts in a row are divided by the sum of the elements in that row. The sum of elements in a row is always = 1
@@ -182,13 +182,13 @@ In a standard Transfac matrix, the sum of all the elements in a row is the same 
 ``` r
 # Count Matrix option [Default]
 FPWM_CEBPB_2partners <- createFPWM(mainTF = "CEBPB",
-                                             partners = c("ATF4","JUND"),
-                                                 cell = "K562", 
-                                         forkPosition = 5)
+                                 partners = c("ATF4","JUND"),
+                                     cell = "K562", 
+                             forkPosition = 5)
                                     
-write.FPWM( FPWM = FPWM_CEBPB_2partners, 
-            format = "FPWMtransfac", 
-            fileName = "FPWM_CEBPB_2partners.FPWMtransfac")
+write.FPWM(FPWM = FPWM_CEBPB_2partners, 
+         format = "FPWMtransfac", 
+       fileName = "FPWM_CEBPB_2partners.FPWMtf")
 ```
 
 ``` r
@@ -199,9 +199,9 @@ FPWM_CEBPB_2partners_probability <- createFPWM(mainTF = "CEBPB",
                                          forkPosition = 5,
                                     probabilityMatrix = TRUE) # Probability option
 
-write.FPWM( FPWM = FPWM_CEBPB_2partners_probability, 
-            format = "FPWMtransfac", fileName = 
-              "FPWM_CEBPB_2partners_probability.FPWMtransfac")
+write.FPWM(FPWM = FPWM_CEBPB_2partners_probability,
+         format = "FPWMtransfac",
+       fileName = "FPWM_CEBPB_2partners_probability.FPWMtf")
 ```
 
 ``` r
@@ -212,9 +212,9 @@ FPWM_CEBPB_2partners_scaledCounts <- createFPWM(mainTF = "CEBPB",
                                           forkPosition = 5,
                                   scaleFrequencyCounts = TRUE) # Scaled Count option
 
-write.FPWM( FPWM = FPWM_CEBPB_2partners_scaledCounts, 
-            format = "FPWMtransfac", 
-            fileName = "FPWM_CEBPB_2partners_scaledCounts.FPWMtransfac")
+write.FPWM(FPWM = FPWM_CEBPB_2partners_scaledCounts, 
+         format = "FPWMtransfac", 
+       fileName = "FPWM_CEBPB_2partners_scaledCounts.FPWMtf")
 ```
 
 ## Saving FPWMs as RDS
