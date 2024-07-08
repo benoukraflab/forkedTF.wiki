@@ -1,10 +1,14 @@
-## Representing Transcription Factor Dimer Binding Sites Using Forked Position Weight Matrices and Forked Sequence Logos
-Roberto Tirado-Magallanes<sup>1</sup>, Aida Ghayour-Khiavi<sup>2,3</sup>, Walter Santana-Garcia<sup>4</sup>, Matthew J. Dyer<sup>2</sup>, Quy Xiao Xuan Lin<sup>1</sup>, Hamid Usefi<sup>4</sup>, Sudhakar Jha<sup>1</sup>, Morgane Thomas-Chollier<sup>4</sup>, Denis Thieffry<sup>1,4</sup>, Touati Benoukraf<sup>1,2</sup>
+## Representing Transcription Factor Dimer Binding Sites Using Forked-Position Weight Matrices and Forked-Sequence Logos
+Matthew Dyer<sup>1,†</sup>, Roberto Tirado-Magallanes<sup>2,†</sup>, Aida Ghayour-Khiavi<sup>1,3,†</sup>, Quy Xiao Xuan Lin<sup>2</sup>, Walter Santana<sup>4</sup>, Hamid Usefi<sup>3</sup>, Morgane Thomas-Chollier<sup>4</sup>, Sudhakar Jha<sup>2,5</sup>, Denis Thieffry<sup>1,4,6</sup> and Touati Benoukraf<sup>1,2</sup>
 
-<sup>1</sup> Cancer Science Institute of Singapore, National University of Singapore, Singapore
-<sup>2</sup> Division of BioMedical Sciences, Faculty of Medicine, Memorial University of Newfoundland, St. John’s, NL, Canada
-<sup>3</sup> Departement of Mathematics and Statistics, Faculty of Science, Memorial University of Newfoundland, St. John’s, NL, Canada
-<sup>4</sup> Institut de Biologie de l’Ecole Normale Supérieure, Paris, France
+<sup>1</sup> Division of BioMedical Sciences, Faculty of Medicine, Memorial University of Newfoundland, St. John’s, NL, Canada.
+<sup>2</sup> Cancer Science Institute of Singapore, National University of Singapore, Singapore, Singapore.
+<sup>3</sup> Department of Mathematics and Statistics, Faculty of Science, Memorial University of Newfoundland, St. John’s, NL, Canada.
+<sup>4</sup> Computational Systems Biology team, Institut de Biologie de l’ENS (IBENS), Département de biologie, École normale supérieure, CNRS, INSERM, Université PSL, Paris, France.
+<sup>5</sup> Oklahoma State University, Physiological Sciences, Stillwater, Oklahoma, United States.
+<sup>6</sup> U900 Institut Curie, INSERM, Mines, Université PSL, Paris, France.
+
+<sup>†</sup> These authors contributed equally to this work
 
 
 **Current version:** 1.3.0 \| **Last Update:** July 8<sup>th</sup>, 2024
