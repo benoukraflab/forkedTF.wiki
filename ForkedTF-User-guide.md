@@ -18,7 +18,7 @@ forkedTF R-library is an R library reling on the following dependencies. While t
 
 #### Dependencies
 
--   [TFregulomeR](https://github.com/benoukraflab/TFregulomeR) (\>= 2.1)
+-   [TFregulomeR](https://github.com/benoukraflab/TFregulomeR) (\>= 2.3)
 -   [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html) (\>= 3.3.0)
 -   [gridExtra](https://cran.r-project.org/web/packages/gridExtra/index.html) (\>= 2.3)
 -   [gridGraphics](https://cran.r-project.org/web/packages/gridGraphics/index.html) (\>= 0.4.1)
@@ -28,12 +28,15 @@ forkedTF R-library is an R library reling on the following dependencies. While t
 
 #### forkedTF R-library installation
 
-forkedTF is available on GitHub and can be installed using `devtools` as shown bellow.
+forkedTF is available on GitHub and can be installed using `remotes` and `BiocManager` as shown below.
 
 ``` r
-install.packages("devtools")
-library("devtools")
-devtools::install_github("https://github.com/benoukraflab/forkedTF")
+if (!require("remotes", quietly = TRUE))
+    install.packages("remotes")
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+
+BiocManager::install("benoukraflab/forkedTF")
 ```
 
 
@@ -46,7 +49,7 @@ library(forkedTF)
 miniCofactorReport( TF = "CEBPB", cell = "K562" )
 ```
 
-<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/MM1_HSA_K562_CEBPB_cofactor_minireport.png" width=50% height=50%>
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/readme_pictures/MM1_HSA_K562_CEBPB_cofactor_minireport-ratio.png" width=50% height=50%>
 
 
 You can explore various cell line-TF combinations using the `dataBrowser()` function in TFregulomeR. To retrieve all the available TFs for the "K562" cell line, you can execute the following command:
@@ -57,7 +60,7 @@ all_record <- dataBrowser() # Extract all the entries in the TFregulomeR compend
 cell_tf <- cbind(all_record$cell_tissue_name, all_record$TF) # keep the relevant information in a data frame
 
 cell_of_interest <- "K562" # cell line of interest
-cell_tf[grep(cell_of_interest,cell_tf),2]
+cell_tf[grep(cell_of_interest,cell_tf), 2]
 ```
 
 ## Creation of an FPWM
