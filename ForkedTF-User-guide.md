@@ -122,7 +122,7 @@ The core motif can appear in the second half of the motif, while the motif of th
 miniCofactorReport( TF = "JUND", cell = "HepG2" )
 ```
 
-<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/MM1_HSA_HepG2_JUND_cofactor_minireport.PNG" width=50% height=50%>
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/wiki_pictures/MM1_HSA_HepG2_JUND_cofactor_minireport-ratio.png" width=50% height=50%>
 
 
 When the core motif appears in the second half of the motif positions while the partners' motif is at the beginning, the FPWM should be created with the `flipMatrix = TRUE` parameter to reverse-complement the individual PWMs. Additionally, the `forkPosition` parameter should be set to the position immediately before the core main TF motif, which, in this case, is position 6.
@@ -141,7 +141,7 @@ The resulting FPWM can be generated with `plotFPWM`.
 plotFPWM(flipped_fpwm, pdfName="flipped_fpwm.pdf")
 ```
 
-<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/flipped_fpwm.png" width=50% height=50%>
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/wiki_pictures/flipped_fpwm_plot.png" width=50% height=50%>
 
 
 ## Writing FPWMs into an FPWM-Transfac format and standard Transfac format.
