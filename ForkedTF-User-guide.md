@@ -71,11 +71,11 @@ cell_tf[grep(cell_of_interest,cell_tf), 2]
 
 To generate a Forked Positioning Weight Matrix (FPWM), we create multiple PWMs, each representing a group of peaks from the main TF that overlap with the binding partners of interest. We have developed a function called `createFPWM()` that requires the main TF of interest (mainTF), a list or vector of binding partners (`partners`), the cell line (`cell`), and the position of the binding site to be forked (`forkPosition`) as input. An application scenario could involve identifying the most frequent co-binding partners of a TF in a specific cell line using `miniCofactorReport()`, followed by creating an FPWM object based on the co-factor report. Here, we demonstrate the creation of an FPWM object based on the top binding partners observed in the aforementioned co-factor report.
 
-`createFPWM` can take as inputs the IDs in the TFregulomeR compendium.
+`createFPWM` can take the IDs in the TFregulomeR compendium as inputs.
 
 ``` r
-FPWM_CEBPB_K562 <- createFPWM(mainTF ="CEBPB",
-                            partners = c("CEBPD","ATF4","ATF7","ATF3","JUND","FOS"),
+FPWM_CEBPB_K562 <- createFPWM(mainTF = "CEBPB",
+                            partners = c("CEBPD", "ATF4", "ATF7", "ATF3", "JUND", "FOS"),
                                 cell = "K562", 
                         forkPosition = 5)
 ```
@@ -83,20 +83,20 @@ FPWM_CEBPB_K562 <- createFPWM(mainTF ="CEBPB",
 Alternatively, we can create the same FPWM by providing the IDs from the TFregulomeR compendium as input. In this mode, you can use `mainTF_MMID` to specify the ID of the main TF and `partners_MMID` to provide a list or vector of IDs for the binding partners. It is not necessary to specify the cell line separately since that information is already incorporated within the IDs themselves.
 
 ``` r
-FPWM_CEBPB_K562_bis <- createFPWM(mainTF_MMID ="MM1_HSA_K562_CEBPB",
-                            partners_MMID = c("MM1_HSA_K562_CEBPD",
-                                              "MM1_HSA_K562_ATF4",
-                                              "MM1_HSA_K562_ATF7",
-                                              "MM1_HSA_K562_ATF3",
-                                              "MM1_HSA_K562_JUND",
-                                              "MM1_HSA_K562_FOS"),
-                             forkPosition = 5)
+FPWM_CEBPB_K562_bis <- createFPWM(mainTF_MMID = "MM1_HSA_K562_CEBPB",
+                                partners_MMID = c("MM1_HSA_K562_CEBPD",
+                                                  "MM1_HSA_K562_ATF4",
+                                                  "MM1_HSA_K562_ATF7",
+                                                  "MM1_HSA_K562_ATF3",
+                                                  "MM1_HSA_K562_JUND",
+                                                  "MM1_HSA_K562_FOS"),
+                                 forkPosition = 5)
 ```
 
 It is not uncommon for a specific TF to be absent in one cell line but present in another. To address this limitation, we can compare peaks from different cell lines to create an FPWM. To do so, you can provide the TF IDs from TFregulomeR as input, as illustrated below:
 
 ``` r
-FPWM_different_celllines <- createFPWM(mainTF_MMID ="MM1_HSA_K562_CEBPB",
+FPWM_different_celllines <- createFPWM(mainTF_MMID = "MM1_HSA_K562_CEBPB",
                                      partners_MMID = c("MM1_HSA_HCT116_CEBPB",
                                                        "MM1_HSA_K562_ATF4",
                                                        "MM1_HSA_GM12878_ATF3"),
