@@ -18,7 +18,7 @@ Matthew Dyer<sup>1,†</sup>, Roberto Tirado-Magallanes<sup>2,†</sup>, Aida Gh
 ForkedTF is an R-library that generates Forked-PMW (FPMW) and Forked-Sequence Logos (F-Logos) to provide a more accurate representation of the sequence affinity (DNA sequence and DNA methylation level) of a TF of interest, along with a separate list of partner TFs. Unlike current methods that combine binding sites of dimer TFs into a single PWM/logo, FPWM and F-Logo represent the PWM and sequence logos of dimer partners as separate entities that branch off from the main TF motif. As a result, forkedTF improves PWM models of TF dimers, leading to an enhanced understanding of TF cooperativity and offering a new approach for precise TFBS prediction.
 
 ### Installation
-forkedTF R-library is an R library reling on the following dependencies. While these libraries are supposed to be installed or updated during forkedTF installation, knowing the dependencies helps is troubleshooting if installation failed. 
+The forkedTF R-library is an R library that relies on the following dependencies: 
 
 #### Dependencies
 
@@ -29,6 +29,8 @@ forkedTF R-library is an R library reling on the following dependencies. While t
 -   [ggseqlogo](https://cran.r-project.org/web/packages/ggseqlogo/index.html) (\>= 0.1)
 -   [cowplot](https://cran.r-project.org/web/packages/cowplot/index.html) (\>= 1.0.0)
 -   [grid](https://www.rdocumentation.org/packages/grid/versions/3.6.1) (\>= 3.6.1)
+
+While these libraries are supposed to be installed or updated during forkedTF installation, knowing the dependencies helps troubleshoot if the installation fails. 
 
 #### forkedTF R-library installation
 
@@ -110,7 +112,7 @@ The FPWM can be visualized using the `plotFPWM` function, which generates a PDF 
 ``` r
 plotFPWM( FPWM_CEBPB_K562, pdfName = "FPWM_CEBPB_K562.pdf" )
 ```
-<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/FPWM_CEBPB_K562.png" width=50% height=50%>
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/readme_pictures/fpwm_plot.png" width=50% height=50%>
 
 ## Reverse complement FPWM when the core motif is on the second half of the motif positions.
 
