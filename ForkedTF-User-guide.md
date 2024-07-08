@@ -158,7 +158,7 @@ write.FPWM( FPWM = FPWM_CEBPB_2partners, format = "FPWMtransfac", fileName = "FP
 ```
 
 Here is an example of how the output in FPWMtransfac format appears:
-<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/FPWMtransfac-format.png">
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/wiki_pictures/FPWMtransfac-format.png">
 
 
 There are numerous sequence analysis tools that utilize the Transfac format as input. Therefore, we have included the option to write FPWM in the standard Transfac format, where each combination of mainTF + partner is presented as an independent matrix along with all the other information contained in an FPWM.
@@ -169,7 +169,7 @@ write.FPWM( FPWM = FPWM_CEBPB_2partners, format = "transfac", fileName = "FPWM_C
 
 This is what the output looks like in Transfac format:
 
-<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/FPWM-Transfac-format.png">
+<img src="https://github.com/benoukraflab/forkedTF/blob/master/inst/wiki_pictures/FPWM-Transfac-format.png">
 
 
 ## Creating FPWMs with three different matrix value options.
